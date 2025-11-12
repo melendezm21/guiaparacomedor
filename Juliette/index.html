@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Juliette · Guía para elegir tu comedor (B2C)</title>
+  <meta name="description" content="Guía B2C de Juliette para comparar modelos de sillas, medidas, telas y patas. Entrega 5 días hábiles (15 en temporada). Envío gratis 20 km desde el Centro de San Pedro Cholula.">
+  <meta name="theme-color" content="#FAF7F1" />
+  <meta name="color-scheme" content="light only" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Juliette · Guía para elegir tu comedor" />
+  <meta property="og:description" content="Compara modelos, medidas y acabados. Entrega 5 días (15 en temporada). Envío gratis 20 km desde el Centro de San Pedro Cholula." />
+  <meta property="og:image" content="og.jpg" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ====== Tokens de marca ====== */
+    :root{
+      --porcelana:#FAF7F1; --lino:#F2ECE4; --travertino:#E6DED2;
+      --grafito:#1D2127; --pizarra:#4E5560; --plata:#A2A9B0;
+      --teal:#245D4F; --ambar:#C98223; --cafe:#6B3E2E;
+
+      --ff-sans: ui-sans-serif, system-ui, -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans";
+      --fs-900: clamp(2.2rem, 2.6vw + 1rem, 3.3rem);
+      --fs-800: clamp(1.6rem, 1.1vw + 1rem, 2rem);
+      --fs-700: clamp(1.15rem, .9vw + .95rem, 1.45rem);
+      --fs-600: 1.05rem; --fs-500:.98rem;
+
+      --container: min(1180px, 92vw);
+      --radius-xl: 22px; --radius-lg:16px;
+      --border: 1px solid rgba(162,169,176,.35);
+      --shadow-1: 0 10px 30px rgba(29,33,39,.08);
+      --shadow-2: 0 24px 64px rgba(29,33,39,.12);
+
+      --header-h: 72px;
+    }
+
+    /* ====== Base ====== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 10px)}
+    body{
+      margin:0; font-family:var(--ff-sans); color:var(--grafito);
+      background:linear-gradient(180deg,var(--porcelana),#fff 60%);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    img{max-width:100%; height:auto; display:block}
+    a{color:var(--teal); text-decoration:none}
+    a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:10px}
+    .container{width:var(--container); margin-inline:auto; padding-inline:clamp(10px,1.8vw,18px)}
+    .section{padding-block: clamp(28px, 4.8vw, 56px)}
+    .section-title{font-size:var(--fs-800); margin:0 0 .45rem; letter-spacing:.2px}
+    .section-sub{color:var(--pizarra); font-size:var(--fs-500); margin:.2rem 0 0}
+
+    .spine{position:fixed; inset:0 auto 0 0; width:12px; background:var(--travertino); z-index:0}
+
+    header{position:sticky; top:0; z-index:10; height:var(--header-h);
+      background:linear-gradient(180deg,rgba(250,247,241,.92),rgba(250,247,241,.78));
+      backdrop-filter:saturate(1.1) blur(6px); border-bottom:var(--border)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:10px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .brand .badge{background:var(--cafe); color:#fff; border-radius:999px; padding:.22rem .55rem; font-size:.8rem}
+
+    nav ul{margin:0; padding:0; display:flex; gap:8px 18px; list-style:none; flex-wrap:wrap}
+    nav a{padding:.55rem .7rem; border-radius:999px; line-height:1}
+    nav a:hover{background:rgba(36,93,79,.08)}
+    nav a[aria-current="true"]{background:rgba(36,93,79,.12); color:var(--grafito); font-weight:700}
+
+    .skip{position:absolute; left:-9999px; top:0}
+    .skip:focus{left:10px; top:10px; z-index:9999; background:#fff; padding:.6rem .9rem; border-radius:10px; box-shadow:var(--shadow-1); border:var(--border)}
+
+    .hero{padding-block: clamp(36px, 7vw, 88px)}
+    .hero-card{background:#fff; border:var(--border); border-radius:var(--radius-xl); box-shadow:var(--shadow-2); overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns: 1.05fr .95fr; gap:20px; align-items:stretch}
+    .hero h1{font-size:var(--fs-900); margin:.2rem 0 .5rem}
+    .lead{font-size:var(--fs-600); color:var(--pizarra)}
+    .chips,.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip,.badge{border:var(--border); border-radius:999px; padding:.45rem .7rem; font-size:.86rem; color:var(--pizarra); background:#fff}
+    .badge.is-amber{background:var(--ambar); color:#fff; border-color:transparent}
+    .cta{display:flex; gap:10px; margin-top:12px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:.78rem 1rem; min-height:44px;
+      border-radius:12px; font-weight:700; border:var(--border); box-shadow:var(--shadow-1)}
+    .btn--ghost{background:#fff}
+    .btn--teal{background:var(--teal); color:#fff; border-color:transparent}
+    .hero-side{position:relative; padding:16px}
+    .side-photo{border-radius:16px; border:var(--border); height:100%; min-height:280px; display:grid; place-items:center; color:var(--plata); font-weight:600;
+      background:linear-gradient(120deg,#fff, var(--porcelana) 60%)}
+
+    .grid-2{display:grid; grid-template-columns:1.2fr .8fr; gap:16px}
+    .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .grid-5{display:grid; grid-template-columns:repeat(5, 1fr); gap:14px}
+    .card{background:#fff; border:var(--border); border-radius:16px; padding:16px; box-shadow:var(--shadow-1)}
+    .placeholder{display:block; aspect-ratio:1/1; border-radius:12px; border:var(--border); background:radial-gradient(circle at 30% 20%, #fff, var(--lino) 70%)}
+    .model{display:flex; flex-direction:column; gap:10px}
+    .model h3{margin:.2rem 0 0; font-size:var(--fs-700)}
+    .model p{margin:0; color:var(--pizarra); font-size:.97rem}
+    .model .tagrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+    .tag{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; padding:.25rem .5rem; border-radius:999px; border:var(--border); color:var(--pizarra); background:#fff}
+
+    /* Precio badge para modelos */
+    .price{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:.9rem; padding:.3rem .6rem; border-radius:999px;
+      background:var(--grafito); color:#fff; font-weight:800; letter-spacing:.2px
+    }
+
+    .swatches{display:grid; grid-template-columns:repeat(5,1fr); gap:12px}
+    .swatch{display:flex; flex-direction:column; align-items:center; gap:8px}
+    .tone{width:64px; height:48px; border-radius:10px; border:var(--border); box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+
+    .timeline{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    .step h4{margin:.2rem 0 .3rem; font-size:1rem}
+    .step p{margin:0; color:var(--pizarra)}
+
+    .list{margin:.4rem 0 0; padding-left:18px; color:var(--pizarra)}
+    .infobox{border-radius:12px; border:var(--border); padding:12px; background:linear-gradient(180deg,#fff,var(--porcelana))}
+
+    /* ====== Promos ====== */
+    .promo-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+    .promo-icon{height:42px; width:auto; display:inline-block; vertical-align:middle; filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+    .promo-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ambar);color:#fff;
+      border-radius:999px;padding:.45rem .75rem;font-weight:800;letter-spacing:.2px}
+    .promo-valid{font-weight:700;color:var(--pizarra)}
+
+    .promo-hero{
+      display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+      border:var(--border); border-radius:16px; padding:18px;
+      background:radial-gradient(120% 120% at 10% 10%, #FFF7E8 0%, #fff 45%), linear-gradient(180deg,#fff,var(--porcelana));
+      box-shadow:var(--shadow-2)
+    }
+    .promo-hero h3{margin:.1rem 0; letter-spacing:.4px; font-size:clamp(2rem, 3.2vw + 1rem, 3.2rem)}
+    .promo-hero .sub{font-size:1rem; color:var(--pizarra)}
+    .promo-ademas{font-weight:800; color:var(--grafito); margin:12px 0 8px}
+    .nowrap{white-space:nowrap}
+
+    /* Opciones (dos radios) */
+    .options-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .option-card{
+      border:var(--border); border-radius:12px; padding:16px;
+      background:linear-gradient(180deg,#fff,var(--porcelana)); box-shadow:var(--shadow-1);
+      display:grid; gap:10px
+    }
+    .option-head{display:flex; align-items:center; gap:10px}
+    .selector{width:18px; height:18px; border-radius:50%; border:2px solid var(--teal); display:inline-block}
+    .option-card.is-selected{border-color:var(--teal); box-shadow:0 0 0 3px rgba(36,93,79,.12), var(--shadow-1)}
+    .option-card.is-selected .selector{background:var(--teal); box-shadow:inset 0 0 0 3px #fff}
+    .btn-option{align-self:start}
+
+    /* Extra (cojín) separado */
+    .promo-divider{height:1px; background:repeating-linear-gradient(90deg, rgba(162,169,176,.5), rgba(162,169,176,.5) 6px, transparent 6px, transparent 12px); margin:14px 0}
+    .promo-extra{border:var(--border);border-radius:12px;padding:14px;background:linear-gradient(180deg,#fff,var(--porcelana)); box-shadow:var(--shadow-1); display:grid; gap:6px}
+
+    footer{padding:18px 0; border-top:var(--border); background:#fff}
+
+    /* Responsivo */
+    @media (max-width: 980px){ .hero-grid{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} }
+    @media (max-width: 780px){
+      .grid-3{grid-template-columns:1fr 1fr}
+      .grid-5{grid-template-columns:1fr 1fr 1fr}
+      .options-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){ .grid-3{grid-template-columns:1fr} .grid-5{grid-template-columns:1fr 1fr} }
+    @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+
+    @media (prefers-reduced-motion:no-preference){
+      .pulse{animation:pulse 1.8s infinite ease-in-out}
+      @keyframes pulse{
+        0%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,130,35,.35)}
+        70%{transform:scale(1.01);box-shadow:0 0 0 14px rgba(201,130,35,0)}
+        100%{transform:scale(1)}
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <div class="spine" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Navegación principal">
+      <div class="brand">
+        <span>Juliette</span>
+        <span class="badge">Fábrica en Cholula</span>
+      </div>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#modelos">Modelos</a></li>
+          <li><a href="#medidas">Medidas</a></li>
+          <li><a href="#colores">Colores y patas</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#temporada">Temporada</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div style="padding:20px 20px 24px">
+              <h1 id="hero-title">Guía para elegir tu comedor</h1>
+              <p class="lead">Compara modelos, medidas y acabados. Guarda esta guía y decide mejor para tu espacio.</p>
+              <div class="chips" role="list" aria-label="Claves rápidas">
+                <span class="chip" role="listitem">Entrega habitual: 5 días hábiles</span>
+                <span class="chip" role="listitem">Temporada alta: 15 días hábiles</span>
+                <span class="chip" role="listitem">Envío gratis 20 km desde Centro de San Pedro Cholula</span>
+              </div>
+              <div class="cta" role="group" aria-label="Accesos rápidos">
+                <a class="btn btn--teal" href="#medidas">Ver guía de medidas</a>
+                <a class="btn btn--ghost" href="#colores">Ver telas y patas</a>
+              </div>
+            </div>
+            <aside class="hero-side" aria-label="Vista previa">
+              <figure class="side-photo">
+                <img src="img/portada.webp" alt="Sillas en comedor iluminado" style="border-radius:14px; border:var(--border)" loading="eager" decoding="async">
+              </figure>
+              <div class="badges" style="margin-top:10px; padding:0 6px 12px">
+                <span class="badge">Hecho en Puebla</span>
+                <span class="badge">Atención directa</span>
+                <span class="badge">Garantía 12 m</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELOS -->
+    <section class="section" id="modelos" aria-labelledby="mod-title">
+      <div class="container">
+        <h2 class="section-title" id="mod-title">Elige tu modelo</h2>
+        <p class="section-sub">Observa respaldo, grosor del asiento y forma de patas. Abajo verás telas y patas compatibles.</p>
+
+        <div class="grid-3" style="margin-top:14px">
+          <article class="card model" aria-labelledby="m-ambar">
+            <div>
+              <img src="img/Comedor%20Ambar.webp" alt="Comedor con sillas Aida" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-ambar">Vista en comedor “Ámbar”</h3>
+            <p>Comedor con sillas Aida. Úsalo como referencia visual para imaginar cómo lucen las sillas dentro de un espacio real.</p>
+            <div class="tagrow"><span class="tag">Contexto real</span><span class="tag">Iluminación suave</span></div>
+          </article>
+
+          <article class="card model" aria-labelledby="m-eva">
+            <div>
+              <img src="img/eva.webp" alt="Silla Eva vista frontal" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-eva">Eva</h3>
+            <div class="tagrow"><span class="price">$1,500 MXN</span></div>
+            <p>Silueta compacta de líneas limpias; asiento cómodo y respaldo recto. Ideal para comedores pequeños o estilo minimalista.</p>
+            <div class="tagrow"><span class="tag">Compacta</span><span class="tag">Versátil</span></div>
+          </article>
+
+          <article class="card model" aria-labelledby="m-luzia">
+            <div>
+              <img src="img/luzia.webp" alt="Silla Luzia vista frontal" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-luzia">Luzia</h3>
+            <div class="tagrow"><span class="price">$2,600 MXN</span></div>
+            <p>Líneas suaves y respaldo semi curvo con asiento acolchado para confort diario; look contemporáneo fácil de combinar.</p>
+            <div class="tagrow"><span class="tag">Contemporánea</span><span class="tag">Respaldo semi curvo</span></div>
+          </article>
+
+          <article class="card model" aria-labelledby="m-aida">
+            <div>
+              <img src="img/aida.webp" alt="Silla Aida vista frontal" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-aida">Aida</h3>
+            <div class="tagrow"><span class="price">$2,900 MXN</span></div>
+            <p>Diseño moderno con respaldo medio y reposabrazos integrados; espuma de alta densidad para confort y forma duradera.</p>
+            <div class="tagrow"><span class="tag">Respaldo medio</span><span class="tag">Espuma HD</span></div>
+          </article>
+
+          <article class="card model" aria-labelledby="m-madie">
+            <div>
+              <img src="img/madie.webp" alt="Silla Madie vista frontal" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-madie">Madie</h3>
+            <div class="tagrow"><span class="price">$3,200 MXN</span></div>
+            <p>Respaldo curvado con soporte lumbar y estructura estable; estética limpia que funciona en espacios modernos.</p>
+            <div class="tagrow"><span class="tag">Soporte lumbar</span><span class="tag">Estilo limpio</span></div>
+          </article>
+
+          <article class="card model" aria-labelledby="m-cobalto">
+            <div>
+              <img src="img/cobalto.webp" alt="Silla Cobalto vista frontal" class="placeholder" loading="lazy" decoding="async" />
+            </div>
+            <h3 id="m-cobalto">Cobalto</h3>
+            <div class="tagrow"><span class="price">$3,500 MXN</span></div>
+            <p>Respaldo envolvente y ligeramente curvado; sensación de abrazo y comodidad, con estructura sólida.</p>
+            <div class="tagrow"><span class="tag">Respaldo envolvente</span><span class="tag">Confort</span></div>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Tips rápidos</h3>
+          <p>Piensa en coherencia entre madera, tela y piso. Si tu mesa es de base central, puedes ganar una silla por lado; con 4 patas, respeta el paso. Guarda esta guía para decidir con calma.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIDAS -->
+    <section class="section" id="medidas" aria-labelledby="med-title">
+      <div class="container">
+        <h2 class="section-title" id="med-title">¿Cuántas sillas van en tu mesa?</h2>
+        <p class="section-sub">Usa estas referencias y la calculadora para elegir con seguridad.</p>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card">
+            <h3>Guía rápida</h3>
+            <ul class="list">
+              <li>Mesa <strong>120 cm</strong> → <strong>2–4 sillas</strong> (comodidad media).</li>
+              <li>Mesa <strong>140 cm</strong> → <strong>4 sillas</strong> (ideal).</li>
+              <li>Mesa <strong>160 cm</strong> → <strong>4–6 sillas</strong> (según base y paso).</li>
+              <li><strong>Altura de barra 90–110 cm</strong> → usa <strong>banco alto</strong>.</li>
+              <li>Deja <strong>90 cm</strong> libres de circulación alrededor.</li>
+            </ul>
+            <div class="infobox" style="margin-top:12px">
+              <strong>Tip:</strong> si tu base es central, cabe una silla extra por lado; si es de 4 patas, respeta el paso.
+            </div>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <h3>Calculadora rápida</h3>
+            <label for="len">Largo de mesa (cm):</label>
+            <input id="len" type="range" min="110" max="200" value="140" step="10" style="width:100%">
+            <p class="section-sub" id="lenOut" style="margin:.5rem 0">Mesa 140 cm → 4 sillas (ideal)</p>
+            <div class="infobox">
+              <strong>Recomendación:</strong> <span id="rec">4</span> sillas • Pasos cómodos • Suma 2 si tienes cabeceras.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLORES Y PATAS + PROMOS -->
+    <section class="section" id="colores" aria-labelledby="col-title">
+      <div class="container">
+        <h2 class="section-title" id="col-title">Colores y patas</h2>
+        <p class="section-sub">Primero elige la tela (mantenimiento y look), luego el acabado de las patas.</p>
+
+        <!-- TELAS -->
+        <div class="card" style="margin-top:14px">
+          <h3>Telas más pedidas</h3>
+          <div class="swatches" style="margin-top:10px">
+            <div class="swatch"><div class="tone" style="background:#D8D2C8"></div><label>Beige</label></div>
+            <div class="swatch"><div class="tone" style="background:#8C8F92"></div><label>Gris</label></div>
+            <div class="swatch"><div class="tone" style="background:#1B1B1B"></div><label>Negro</label></div>
+            <div class="swatch"><div class="tone" style="background:#D6A21F"></div><label>Mostaza</label></div>
+            <div class="swatch"><div class="tone" style="background:#16213A"></div><label>Azul marino</label></div>
+          </div>
+          <div class="cta" style="margin-top:10px">
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/173tvzzyA-N2LSsefDockBoVGk8kijhee/view?usp=drive_link" target="_blank" rel="noopener">Ver catálogo de telas</a>
+          </div>
+        </div>
+
+        <!-- PATAS -->
+        <div class="card" style="margin-top:14px">
+          <h3>Patas (elige acabado)</h3>
+          <div class="grid-3" style="margin-top:10px">
+            <figure class="model">
+              <img src="img/patas%20negras.webp" alt="Patas de acero negras" class="placeholder" loading="lazy" decoding="async">
+              <figcaption class="section-sub">Patas Acero Negras</figcaption>
+            </figure>
+            <figure class="model">
+              <img src="img/patas%20doradas.webp" alt="Patas de acero doradas" class="placeholder" loading="lazy" decoding="async">
+              <figcaption class="section-sub">Patas Acero Doradas</figcaption>
+            </figure>
+            <figure class="model">
+              <img src="img/patas%20plateadas.webp" alt="Patas de acero plateadas" class="placeholder" loading="lazy" decoding="async">
+              <figcaption class="section-sub">Patas Acero Plateadas</figcaption>
+            </figure>
+          </div>
+          <div class="grid-3" style="margin-top:10px">
+            <figure class="model">
+              <img src="img/patas%20pino.webp" alt="Patas de madera pino" class="placeholder" loading="lazy" decoding="async">
+              <figcaption class="section-sub">Patas Madera Pino</figcaption>
+            </figure>
+            <figure class="model">
+              <img src="img/patas%20nogal.webp" alt="Patas de madera nogal" class="placeholder" loading="lazy" decoding="async">
+              <figcaption class="section-sub">Patas Madera Nogal</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- PROMOCIONES BUEN FIN -->
+        <div class="card" id="buenfin" style="margin-top:14px">
+          <div class="promo-header">
+            <img src="img/icon-buenfin.svg" alt="Buen Fin" class="promo-icon" loading="lazy" decoding="async">
+            <span class="promo-badge pulse">Buen Fin</span>
+            <span class="promo-valid">Válido hasta el <strong>17 de noviembre</strong></span>
+          </div>
+
+          <div class="promo-hero" aria-describedby="promo-main">
+            <h3><span class="nowrap">2×1</span> en <span class="nowrap">sillas</span></h3>
+            <p id="promo-main" class="sub">Promoción principal. Aplica en sillas. Stock limitado y sujeto a confirmación de modelos.</p>
+            <small class="section-sub">El 2×1 es acumulable con <strong>una</strong> de las opciones de abajo.</small>
+          </div>
+
+          <p class="promo-ademas">Además, elige <strong>una</strong> de estas dos opciones:</p>
+          <div class="options-grid" role="radiogroup" aria-label="Opciones combinables con 2×1">
+            <!-- Opción A -->
+            <div class="option-card is-selected" role="radio" aria-checked="true" tabindex="0" data-option="msi">
+              <div class="option-head">
+                <span class="selector" aria-hidden="true"></span>
+                <h4>Hasta <strong>6 MSI</strong></h4>
+              </div>
+              <p>Regularmente son <strong>3 MSI</strong>. Durante Buen Fin puedes llegar hasta <strong>6 MSI</strong>.</p>
+              <small>Combinable con 2×1. No acumulable con -10% adicional.</small>
+              <a href="#buenfin" class="btn btn--ghost btn-option">Elegir esta opción</a>
+            </div>
+
+            <!-- Opción B -->
+            <div class="option-card" role="radio" aria-checked="false" tabindex="0" data-option="descuento">
+              <div class="option-head">
+                <span class="selector" aria-hidden="true"></span>
+                <h4><strong>-10%</strong> adicional</h4>
+              </div>
+              <p>Si pagas en <strong>efectivo</strong> o por <strong>transferencia</strong>, obtienes <strong>10% adicional</strong>.</p>
+              <small>Combinable con 2×1. No acumulable con MSI.</small>
+              <a href="#buenfin" class="btn btn--ghost btn-option">Elegir esta opción</a>
+            </div>
+          </div>
+
+          <div class="promo-divider" role="separator" aria-hidden="true"></div>
+
+          <!-- Extra (aparte del menú de opciones) -->
+          <div class="promo promo-extra" aria-labelledby="extra-title">
+            <h4 id="extra-title">Cojín de regalo</h4>
+            <p><strong>Primeros 20 pedidos</strong>: <strong>1 cojín gratis por cada silla</strong> del pedido.</p>
+            <small>Se suma al 2×1 y a la opción que elijas arriba.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section" id="proceso" aria-labelledby="proc-title">
+      <div class="container">
+        <h2 class="section-title" id="proc-title">Proceso claro</h2>
+        <p class="section-sub">Así cuidamos que tu elección llegue como la imaginaste.</p>
+
+        <div class="timeline" style="margin-top:14px">
+          <div class="card step">
+            <h4>1) Elección</h4>
+            <p>Define modelo, tela y patas con esta guía (y tus fotos de espacio).</p>
+          </div>
+          <div class="card step">
+            <h4>2) Anticipo</h4>
+            <p>Se requiere <strong>50%</strong> para iniciar el pedido. <strong>Si estás en Puebla, puedes pagar al recibir.</strong></p>
+          </div>
+          <div class="card step">
+            <h4>3) Producción</h4>
+            <p><strong>5 días hábiles</strong> habituales · <strong>15 días hábiles en temporada alta</strong>.</p>
+          </div>
+          <div class="card step">
+            <h4>4) Entrega</h4>
+            <p><strong>Entregamos personalmente</strong> para que verifiques que todo esté en orden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGO PDF -->
+    <section class="section" aria-labelledby="pdf-title">
+      <div class="container">
+        <h2 class="section-title" id="pdf-title" style="position:absolute; left:-9999px; top:auto;">Catálogo PDF</h2>
+        <a class="btn btn--teal" href="https://drive.google.com/file/d/1FKaJGfMgQbdN7Xb_l-zPiioiDpSvf6R6/view?usp=drive_link" target="_blank" rel="noopener">Ver catálogo PDF</a>
+      </div>
+    </section>
+
+    <!-- TEMPORADA -->
+    <section class="section" id="temporada" aria-labelledby="temp-title">
+      <div class="container">
+        <h2 class="section-title" id="temp-title">Información clave de temporada</h2>
+        <p class="section-sub">Ten esto en cuenta si decides reservar durante Buen Fin.</p>
+
+        <div class="chips" style="margin-top:10px">
+          <span class="badge is-amber">Temporada alta 15 días hábiles</span>
+          <span class="badge">Envío gratis 20 km desde Centro de San Pedro Cholula</span>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Términos resumidos</h3>
+          <ul class="list">
+            <li>Durante temporada alta los tiempos pueden extenderse a <strong>15 días hábiles</strong>.</li>
+            <li>En pedidos de mayores unidades, los tiempos pueden ser <strong>15 días hábiles o más</strong> según programación.</li>
+            <li>Envío sin costo dentro de <strong>20 km</strong> a la redonda desde el Centro de San Pedro Cholula.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center">
+      <div class="brand">
+        <span style="font-weight:800">Juliette</span>
+        <span class="badge" style="background:var(--cafe); color:#fff">Fábrica en Cholula</span>
+      </div>
+      <div class="footer-note">Instagram / Facebook: @juliettemuebles · © 2025 Juliette. Tiempos sujetos a confirmación.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll suave (fallback)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // Calculadora de sillas por mesa
+    const len = document.getElementById('len');
+    const lenOut = document.getElementById('lenOut');
+    const rec = document.getElementById('rec');
+    if(len){
+      const renderLen=v=>{
+        let txt='', r=4;
+        const val = Number(v);
+        if(val<=120){txt='2–4 sillas (comodidad media)'; r=4;}
+        else if(val<=140){txt='4 sillas (ideal)'; r=4;}
+        else if(val<=160){txt='4–6 sillas (según base)'; r=6;}
+        else {txt='6 sillas (espacio amplio)'; r=6;}
+        lenOut.textContent=`Mesa ${val} cm → ${txt}`; rec.textContent=r;
+      };
+      renderLen(len.value);
+      len.addEventListener('input', e=>renderLen(e.target.value));
+    }
+
+    // Menú activo según sección visible
+    const sections=[...document.querySelectorAll('main section[id]')];
+    const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
+    const map=Object.fromEntries(navLinks.map(a=>[a.getAttribute('href').slice(1), a]));
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          const id=en.target.id;
+          navLinks.forEach(l=>l.removeAttribute('aria-current'));
+          if(map[id]) map[id].setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px', threshold:0.01});
+    sections.forEach(s=>obs.observe(s));
+
+    // Selector visual de las dos opciones (MSI vs -10%)
+    const optionCards=[...document.querySelectorAll('.option-card')];
+    const selectOption=(opt)=>{
+      optionCards.forEach(c=>{
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-checked','false');
+      });
+      opt.classList.add('is-selected');
+      opt.setAttribute('aria-checked','true');
+    };
+    optionCards.forEach(opt=>{
+      opt.addEventListener('click', e=>{
+        if(e.target.closest('.btn-option')) e.preventDefault();
+        selectOption(opt);
+      });
+      opt.addEventListener('keydown', e=>{
+        if(e.key===' '||e.key==='Enter'){ e.preventDefault(); selectOption(opt); }
+      });
+      opt.querySelectorAll('.btn-option').forEach(btn=>{
+        btn.addEventListener('click', e=>{ e.preventDefault(); selectOption(opt); });
+      });
+    });
+  </script>
+</body>
+</html>
